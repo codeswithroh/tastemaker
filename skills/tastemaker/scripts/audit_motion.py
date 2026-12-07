@@ -201,6 +201,39 @@ def audit_file(path: Path) -> list[Finding]:
     return findings
 
 
+# A stylesheet-wide reset like
+#   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; ... } }
+# covers every component's CSS motion, so per-file "no reduced-motion branch"
+# findings are noise once one is present. JS-driven motion (GSAP etc.) still
+# needs its own gate; the reset only clears the per-file note.
+GLOBAL_RESET_RE = re.compile(
+    r"prefers-reduced-motion\s*:\s*reduce\s*\)\s*\{[^@]*?\*[^{]*\{[^}]*(?:transition|animation)",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+JS_TWEEN_RE = re.compile(r"\bgsap\.(?:to|from|fromTo|timeline)\(|\banimate\(")
+
+
+def has_global_reset(files: list[Path]) -> bool:
+    for path in files:
+        if path.suffix in (".css", ".html", ".vue", ".svelte"):
+            if GLOBAL_RESET_RE.search(path.read_text(encoding="utf-8", errors="ignore")):
+                return True
+    return False
+
+
+def audit_paths(files: list[Path]) -> list[Finding]:
+    findings = [f for p in files for f in audit_file(p)]
+    if has_global_reset(files):
+        findings = [
+            f for f in findings
+            if not (f.rule == "missing-reduced-motion"
+                    and not JS_TWEEN_RE.search(f.path.read_text(encoding="utf-8", errors="ignore")))
+        ]
+    return findings
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Audit common motion craft failures.")
     parser.add_argument("paths", nargs="+", type=Path, help="Files or directories to scan")
@@ -208,9 +241,7 @@ def main() -> int:
     args = parser.parse_args()
 
     files = iter_files(args.paths)
-    findings: list[Finding] = []
-    for file_path in files:
-        findings.extend(audit_file(file_path))
+    findings = audit_paths(files)
 
     if not findings:
         print(f"Motion audit passed: scanned {len(files)} files.")

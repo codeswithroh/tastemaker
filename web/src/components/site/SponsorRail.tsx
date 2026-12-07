@@ -41,6 +41,32 @@ function useApprovedSponsors() {
   return sponsors
 }
 
+const REPO_API = "https://api.github.com/repos/codeswithroh/tastemaker"
+const STARS_FALLBACK = 649 // last known count; replaced by the live number when GitHub answers
+const LAUNCHED = Date.UTC(2026, 6, 10) // first commit, 2026-07-10
+
+function useGitHubStars() {
+  const [stars, setStars] = useState(STARS_FALLBACK)
+  useEffect(() => {
+    let cancelled = false
+    fetch(REPO_API)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!cancelled && typeof data?.stargazers_count === "number") setStars(data.stargazers_count)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
+  return stars
+}
+
+function sinceLaunch() {
+  const weeks = Math.max(1, Math.floor((Date.now() - LAUNCHED) / (7 * 24 * 3600 * 1000)))
+  return weeks < 9 ? [`${weeks} wks`, "since launch"] : [`${Math.floor(weeks / 4.345)} mo`, "since launch"]
+}
+
 function OpenSlotCard() {
   return (
     <a
@@ -135,6 +161,7 @@ export function AdvertiseModal() {
   const [open, setOpen] = useState(false)
   const sponsors = useApprovedSponsors()
   const left = TOTAL_SLOTS - sponsors.length
+  const stars = useGitHubStars()
 
   useEffect(() => {
     const handler = () => setOpen(true)
@@ -181,13 +208,13 @@ export function AdvertiseModal() {
           </button>
         </div>
         <p className="mt-2 text-[0.9rem] leading-relaxed text-muted-dark">
-          Reach developers building with AI coding agents — the exact people who install and configure dev-tool skills.
+          Reach developers building with AI coding agents: the people who install and configure dev-tool skills.
         </p>
 
         <div className="mt-6 grid grid-cols-3 gap-2">
           {[
-            ["286★", "on GitHub"],
-            ["7 wks", "since launch"],
+            [stars.toLocaleString("en-US"), "GitHub stars"],
+            sinceLaunch(),
             [`${left}/${TOTAL_SLOTS}`, "spots left"],
           ].map(([n, label]) => (
             <div key={label} className="rounded-xl border border-border bg-background px-2 py-3 text-center">
@@ -222,7 +249,7 @@ export function AdvertiseModal() {
         </a>
 
         <p className="mt-4 text-[0.78rem] text-muted-dark">
-          Checkout collects your company name, link, one-line description, and logo — no separate form. Reviewed and live in the sidebar within a day. Billed monthly via Polar, cancel anytime.
+          Checkout collects your company name, link, one-line description, and logo. No separate form. Reviewed and live in the sidebar within a day. Billed monthly via Polar, cancel anytime.
         </p>
       </div>
     </div>

@@ -1,0 +1,28 @@
+name: taste score
+
+on:
+  pull_request:
+    paths:
+      - 'web/src/**'
+      - 'skills/tastemaker/scripts/**'
+      - 'tests/test_taste_score.py'
+      - '.github/workflows/taste-score.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'web/src/**'
+      - 'skills/tastemaker/scripts/**'
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Scorer tests
+        run: python3 tests/test_taste_score.py
+      # The site is the skill's own showcase; it has to pass its own checks.
+      - name: Site scores at least 95
+        run: python3 skills/tastemaker/scripts/taste_score.py web/src web/index.html --min 95

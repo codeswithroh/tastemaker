@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# Answer-engine / LLM crawlers — explicitly allowed, this site wants to be cited
+# Answer-engine / LLM crawlers are explicitly allowed. This site wants to be cited
 User-agent: GPTBot
 Allow: /
 User-agent: ChatGPT-User
