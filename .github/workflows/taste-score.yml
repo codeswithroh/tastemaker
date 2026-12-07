@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'web/src/**'
+      - 'web/audit/**'
       - 'skills/tastemaker/scripts/**'
       - 'tests/test_taste_score.py'
       - '.github/workflows/taste-score.yml'
@@ -11,6 +12,7 @@ on:
     branches: [main]
     paths:
       - 'web/src/**'
+      - 'web/audit/**'
       - 'skills/tastemaker/scripts/**'
 
 jobs:
@@ -25,4 +27,4 @@ jobs:
         run: python3 tests/test_taste_score.py
       # The site is the skill's own showcase; it has to pass its own checks.
       - name: Site scores at least 95
-        run: python3 skills/tastemaker/scripts/taste_score.py web/src web/index.html --min 95
+        run: python3 skills/tastemaker/scripts/taste_score.py web/src web/index.html web/audit/index.html --min 95

@@ -1,0 +1,45 @@
+name: Taste audit request ($49)
+description: Ask for a paid taste audit of your UI. We reply with a payment link.
+title: "[Audit]: "
+labels: ["audit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        $49, delivered within 3 business days of payment. You get the full score, a ranked fix list with file and line, a human review of hero, palette, type and copy, and a style lock for your agent. Details: https://www.tastemaker-skill.online/audit/
+
+        This issue is public. Put only what you're happy to share here; private details can go by email after we reply.
+  - type: input
+    id: url
+    attributes:
+      label: Live URL or public repo
+      placeholder: https://your-site.com or https://github.com/you/app
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Code access
+      options:
+        - Public repo
+        - Private repo (I'll add codeswithroh as a read-only collaborator)
+        - Live URL only, no code access
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: Stack
+      placeholder: Next.js + Tailwind, Vue, plain HTML...
+  - type: textarea
+    id: concern
+    attributes:
+      label: What bothers you about the UI right now?
+      placeholder: It looks like every other AI-built SaaS page. The pricing section feels off.
+  - type: dropdown
+    id: delivery
+    attributes:
+      label: How should the fixes arrive?
+      options:
+        - A Markdown report
+        - A pull request with the fixes (repo access needed)
