@@ -1,0 +1,22 @@
+name: Contrast check
+
+on:
+  pull_request:
+    paths:
+      - '.tastemaker/style-lock.md'
+      - 'skills/tastemaker/scripts/check_contrast.py'
+      - 'tests/test_check_contrast.py'
+      - '.github/actions/contrast-check/**'
+      - '.github/workflows/contrast-check.yml'
+
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/contrast-check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: check_contrast tests
+        run: python3 tests/test_check_contrast.py
