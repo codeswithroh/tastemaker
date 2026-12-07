@@ -28,3 +28,6 @@ jobs:
 
       - name: SVG assets are well-formed
         run: python3 skills/tastemaker/scripts/validate_assets.py skills/tastemaker
+
+      - name: Cursor installer tests
+        run: python3 tests/test_install_cursor.py

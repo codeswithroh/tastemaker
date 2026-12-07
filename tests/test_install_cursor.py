@@ -6,7 +6,10 @@ import sys
 import tempfile
 import unittest
 
-from install_cursor import install, make_rule
+SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "tastemaker" / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+
+from install_cursor import install, make_rule  # noqa: E402
 
 
 class CursorInstallTests(unittest.TestCase):
@@ -26,7 +29,7 @@ class CursorInstallTests(unittest.TestCase):
         (self.source / "assets/sample.bin").write_bytes(b"\x00\xff")
         (self.source / "ideagram/scripts/tool.py").write_text("print('ok')", encoding="utf-8")
         for name in ("generate_palette.py", "check_contrast.py"):
-            shutil.copy2(Path(__file__).parent / name, self.source / "scripts" / name)
+            shutil.copy2(SCRIPTS / name, self.source / "scripts" / name)
 
     def test_install_preserves_resources_and_runs_real_helpers(self):
         rule = install(self.source, self.project)

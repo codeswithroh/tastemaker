@@ -81,7 +81,8 @@ def install(source, project):
         shutil.copy2(item, target)
     manifest.write_text(json.dumps({"installer": "tastemaker-cursor", "version": 1}) + "\n", encoding="utf-8")
     rule.parent.mkdir(parents=True, exist_ok=True)
-    rule.write_text(rendered, encoding="utf-8", newline="\n")
+    with open(rule, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(rendered)
     return rule
 
 
