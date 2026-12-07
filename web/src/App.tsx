@@ -19,6 +19,7 @@ import { Parallax, Float } from "@/components/site/Parallax"
 import { HeroTimeline } from "@/components/site/HeroTimeline"
 import { ScrollTriggerRefresh } from "@/components/site/ScrollTriggerRefresh"
 import { SponsorRail, AdvertiseModal, setSponsorCheckoutUrl } from "@/components/site/SponsorRail"
+import { Eyebrow, SectionHead } from "@/components/site/shared"
 
 setSponsorCheckoutUrl("https://buy.polar.sh/polar_cl_v360Z1xaM0O7QadiXzo5OlRjgaWGIZvxGhNir4LllXc")
 
@@ -54,41 +55,6 @@ function InstallRow({ large = false }: { large?: boolean }) {
         {copied ? <Check size={13} /> : <Copy size={13} />}
         {copied ? "Copied" : "Copy"}
       </button>
-    </div>
-  )
-}
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="mb-6 inline-flex w-max items-center gap-2 rounded-full border border-ink/10 bg-ink/[0.04] px-3.5 py-1.5 font-mono text-[0.66rem] font-bold tracking-[0.14em] text-muted-dark uppercase backdrop-blur-xl">
-      <span className="inline-block h-1.5 w-1.5 rounded-full bg-teal-bright" />
-      {children}
-    </p>
-  )
-}
-
-function SectionHead({
-  eyebrow,
-  title,
-  lede,
-  center = false,
-}: {
-  eyebrow: string
-  title: React.ReactNode
-  lede?: string
-  center?: boolean
-}) {
-  return (
-    <div className={center ? "flex flex-col items-center text-center" : ""}>
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="max-w-[min(20ch,100%)] font-display text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.06] font-extrabold tracking-[-0.02em] text-foreground">
-        {title}
-      </h2>
-      {lede && (
-        <p className="mt-5 max-w-[min(54ch,100%)] text-[clamp(0.98rem,1.2vw,1.1rem)] leading-relaxed text-muted-dark">
-          {lede}
-        </p>
-      )}
     </div>
   )
 }
@@ -242,7 +208,7 @@ export default function App() {
             <span>tastemaker</span>
           </a>
           <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
-            {[["How it works", "#how"], ["Proof", "#proof"], ["Modes", "#modes"], ["Memory", "#memory"], ["FAQ", "#faq"]].map(([l, h]) => (
+            {[["How it works", "#how"], ["Proof", "#proof"], ["Modes", "#modes"], ["Memory", "#memory"], ["FAQ", "#faq"], ["$49 audit", "/audit/"]].map(([l, h]) => (
               <a key={h} href={h} className="text-[0.86rem] text-muted-dark transition-colors hover:text-foreground">{l}</a>
             ))}
           </nav>
@@ -637,6 +603,7 @@ export default function App() {
             <a href={REPO} target="_blank" rel="noopener" className="transition-colors hover:text-foreground">GitHub</a>
             <a href={`${REPO}/blob/main/README.md`} target="_blank" rel="noopener" className="transition-colors hover:text-foreground">Docs</a>
             <a href={`${REPO}/blob/main/LICENSE`} target="_blank" rel="noopener" className="transition-colors hover:text-foreground">MIT</a>
+            <a href="/audit/" className="transition-colors hover:text-foreground">Taste audit</a>
             <a href="https://github.com/sponsors/codeswithroh" target="_blank" rel="noopener" className="text-gold transition-opacity hover:opacity-70">Sponsor</a>
           </div>
           <a href="https://x.com/tastemaker_ui" target="_blank" rel="noopener" aria-label="Tastemaker on X" className="grid h-9 w-9 flex-none place-items-center rounded-full border border-ink/10 bg-ink/[0.04] transition hover:bg-ink/10">

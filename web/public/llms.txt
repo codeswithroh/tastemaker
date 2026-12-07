@@ -16,6 +16,7 @@ Tastemaker is not a hosted app, a Figma plugin, or a prompt pack. It is a Markdo
 ## Pages
 
 - [Home](https://www.tastemaker-skill.online/): what tastemaker is, the six mechanical checks it runs, the four sponsor-exclusive visual registers, and how its memory system works
+- [Taste audit](https://www.tastemaker-skill.online/audit/): a paid ($49) review. A 0-100 score, the 10 most visible fixes with file and line, a human review of hero, palette, type and copy, and a style lock. 3 business days.
 - [SKILL.md](https://github.com/codeswithroh/tastemaker/blob/main/skills/tastemaker/SKILL.md): the actual workflow file an agent reads
 - [Anti-slop checklist](https://github.com/codeswithroh/tastemaker/blob/main/skills/tastemaker/references/anti-slop-checklist.md): the pre-emit self-critique an agent runs before shipping a design
 
