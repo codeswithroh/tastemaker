@@ -11,7 +11,8 @@ import subprocess
 import sys
 import tempfile
 
-SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_contrast.py")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPT = os.path.join(ROOT, "skills", "tastemaker", "scripts", "check_contrast.py")
 
 
 def run(*args):
@@ -94,9 +95,7 @@ def main():
         check(p.returncode == 0, "matrix --lock passes on a good lock")
 
     # the repo's real style lock must pass its own gate
-    repo_lock = os.path.normpath(os.path.join(os.path.dirname(SCRIPT),
-                                               "..", "..", "..",
-                                               ".tastemaker", "style-lock.md"))
+    repo_lock = os.path.join(ROOT, ".tastemaker", "style-lock.md")
     if os.path.exists(repo_lock):
         p = run("--from-lock", repo_lock)
         check(p.returncode == 0, "real style lock passes its own gate")
