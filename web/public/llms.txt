@@ -11,6 +11,7 @@ Tastemaker is not a hosted app, a Figma plugin, or a prompt pack. It is a Markdo
 - Works with: Claude Code (skill + plugin marketplace), Gemini CLI, Windsurf, and any agent that can read a SKILL.md-style local skill
 - Optional paid add-on: four sponsor-exclusive visual registers (Brutalist, Glassmorphic, Minimalist, Soft/Calm), $8/month, on top of the free core
 - Source: https://github.com/codeswithroh/tastemaker
+- Score any UI codebase 0-100 on its mechanical checks: `python3 skills/tastemaker/scripts/taste_score.py src/` (anti-slop tells, motion craft, component coherence, contrast). Optional README badge with `--badge`.
 
 ## Pages
 

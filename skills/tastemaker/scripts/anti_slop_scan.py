@@ -150,12 +150,29 @@ def add_regex(
         findings.append(Finding(severity, path, line_number(text, match.start()), rule, message))
 
 
+def blank_comments(text: str) -> str:
+    """Return text with code comments replaced by spaces (newlines kept).
+
+    Copy rules (em dashes, AI phrases, copy templates, emoji) are about what a
+    visitor reads. A developer's comment is not shipped copy, so those rules
+    scan this version and line numbers still match the original file. Only
+    whole-line // comments are blanked, so "https://" inside strings survives.
+    """
+    def blank(match: re.Match) -> str:
+        return re.sub(r"[^\n]", " ", match.group(0))
+
+    text = re.sub(r"/\*.*?\*/", blank, text, flags=re.DOTALL)
+    text = re.sub(r"<!--.*?-->", blank, text, flags=re.DOTALL)
+    return re.sub(r"(?m)^[ \t]*//[^\n]*", blank, text)
+
+
 def audit_file(path: Path) -> list[Finding]:
     text = path.read_text(encoding="utf-8", errors="ignore")
     findings: list[Finding] = []
 
     if "tastemaker-scan-ignore-file" in text:
         return findings
+    copy_text = blank_comments(text)
 
     for pattern in (AI_GRADIENT_HEX_RE, AI_GRADIENT_RGB_RE):
         for match in pattern.finditer(text):
@@ -229,7 +246,7 @@ def audit_file(path: Path) -> list[Finding]:
         add_regex(
             findings,
             path,
-            text,
+            copy_text,
             rf"\b{re.escape(phrase)}\b",
             "MEDIUM",
             "ai-copy",
@@ -239,7 +256,7 @@ def audit_file(path: Path) -> list[Finding]:
     add_regex(
         findings,
         path,
-        text,
+        copy_text,
         r"—",
         "HIGH",
         "em-dash",
@@ -252,7 +269,7 @@ def audit_file(path: Path) -> list[Finding]:
         add_regex(
             findings,
             path,
-            text,
+            copy_text,
             pattern,
             "MEDIUM",
             f"copy-template-{rule}",
@@ -260,8 +277,8 @@ def audit_file(path: Path) -> list[Finding]:
             "Swapping a synonym in doesn't fix this — the sentence shape itself reads as generated.",
         )
 
-    if EMOJI_RE.search(text):
-        for match in EMOJI_RE.finditer(text):
+    if EMOJI_RE.search(copy_text):
+        for match in EMOJI_RE.finditer(copy_text):
             findings.append(
                 Finding(
                     "MEDIUM",

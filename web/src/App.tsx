@@ -292,7 +292,7 @@ export default function App() {
           <div data-hero="visual" className="relative mx-auto mt-6 w-[min(1200px,calc(100%-24px))] lg:mt-2">
             <Illustration
               src={`${ILL}/hero-transformation.webp`}
-              alt="A mentor character shows one robot a beautiful, styled landing page while a confused robot beside her holds a stack of identical generic wireframes — the moment an agent gains design taste."
+              alt="A mentor character shows one robot a beautiful, styled landing page while a confused robot beside her holds a stack of identical generic wireframes: the moment an agent gains design taste."
               maxW={1200}
               strength={22}
             />
@@ -366,7 +366,7 @@ export default function App() {
             <Reveal delay={80} className="mt-6">
               <Illustration
                 src={`${ILL}/how-it-works-journey.webp`}
-                alt="A character walks a dotted path through the design process: studying a reference through a magnifying glass, choosing a palette, picking assets from a box, setting type with a ruler, tuning motion on a dashed path, and stamping final approval — then launching the finished page as a paper airplane."
+                alt="A character walks a dotted path through the design process: studying a reference through a magnifying glass, choosing a palette, picking assets from a box, setting type with a ruler, tuning motion on a dashed path, and stamping final approval, then launching the finished page as a paper airplane."
                 maxW={1100}
                 strength={20}
               />
@@ -430,7 +430,7 @@ export default function App() {
 
             <Reveal delay={480} className="mx-auto mt-16 max-w-[860px]">
               <p className="text-center font-mono text-[0.72rem] font-bold tracking-wider text-muted-dark uppercase">
-                not a claim — a graph
+                not a claim, a graph
               </p>
               <h3 className="mt-2 text-center font-display text-[1.6rem] font-extrabold text-foreground">
                 People keep showing up.
@@ -480,7 +480,7 @@ export default function App() {
             <Reveal delay={80} className="mt-4">
               <Illustration
                 src={`${ILL}/modes-outfits.webp`}
-                alt="Five characters, each dressed in a completely different outfit — a bold geometric block-color suit, a flowing translucent gown, plain minimal clothing, a soft rounded polka-dot coat, and a tailor cutting fabric swatches — representing four distinct visual registers built from the same engine."
+                alt="Five characters, each dressed in a completely different outfit: a bold geometric block-color suit, a flowing translucent gown, plain minimal clothing, a soft rounded polka-dot coat, and a tailor cutting fabric swatches. Together they represent four distinct visual registers built from the same engine."
                 maxW={1000}
                 strength={18}
               />
@@ -488,7 +488,7 @@ export default function App() {
 
             <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {MODES.map((m) => (
-                <figure key={m.name} className="group m-0 overflow-hidden rounded-2xl border border-ink/10 bg-ink/[0.03] transition-all duration-300 hover:-translate-y-1 hover:border-teal-bright/30">
+                <figure key={m.name} className="group m-0 overflow-hidden rounded-2xl border border-ink/10 bg-ink/[0.03] transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-teal-bright/30">
                   <div className="overflow-hidden border-b border-ink/10">
                     <img
                       src={`/assets/modes/${m.file}`}
@@ -512,7 +512,7 @@ export default function App() {
                   Sponsor-exclusive, on top of the free core skill.
                 </p>
                 <a href="https://buy.polar.sh/polar_cl_tY4OjST0hD2YW36YeNrDJgHs6Ybz9vmsQeHNX0YSbl4" target="_blank" rel="noopener" className="inline-flex min-h-[46px] items-center rounded-full bg-teal-bright px-6 font-extrabold text-dark transition hover:brightness-110">
-                  Unlock for $8/month
+                  Get the 4 modes for $8/month
                 </a>
               </div>
             </Reveal>
