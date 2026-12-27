@@ -65,6 +65,8 @@ DOC_ALLOWED = {
     "supahero.io",
     # research citation for the TASTE-grounded critique pass (anti-slop-checklist.md)
     "arxiv.org",
+    # opt-in Claude-Mem (:37777 loopback worker and hosted MCP preset endpoint)
+    "127.0.0.1", "localhost", "cmem.ai",
 }
 
 ALLOWED = DOC_ALLOWED | set(ALLOWED_HOSTS)
